@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## `0.11.4-build_42` - 2026-12-13
+
+### Fixed
+
+- NeoForge 端补上自定义进度触发器的注册（`hexcasting:overcast`、`hexcasting:spend_media`、`hexcasting:fail_to_cast_great_spell`）。26.1 的进度触发器是普通注册表条目，未注册时引用这些触发器的进度文件会在数据包加载阶段解析失败并被丢弃，表现为吃过媒质立方、本应全部解锁时指南书仍有条目处于锁定状态。Fabric 端一直有注册，此次对齐。
+
 ## `0.11.4-build_41` - 2026-12-13
 
 ### Fixed
