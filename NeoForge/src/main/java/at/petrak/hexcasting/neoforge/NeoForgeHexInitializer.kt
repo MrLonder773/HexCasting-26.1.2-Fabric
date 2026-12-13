@@ -108,6 +108,10 @@ class NeoForgeHexInitializer(modBus: IEventBus, modContainer: ModContainer) {
             Registries.MOB_EFFECT -> HexMobEffects.register(bind(event, Registries.MOB_EFFECT))
             Registries.POTION -> HexPotions.register(bind(event, Registries.POTION))
             Registries.PARTICLE_TYPE -> HexParticles.registerParticles(bind(event, Registries.PARTICLE_TYPE))
+            // 26.1 的进度触发器是普通注册表条目。这里不注册的话，引用 hexcasting:overcast /
+            // spend_media / fail_great_spell 的进度文件会在数据包加载时解析失败并被丢弃，
+            // 表现为「吃过媒质立方后指南书仍有条目锁着」。
+            Registries.TRIGGER_TYPE -> HexAdvancementTriggers.registerTriggers()
             Registries.RECIPE_SERIALIZER ->
                 HexRecipeStuffRegistry.registerSerializers(bind(event, Registries.RECIPE_SERIALIZER))
             Registries.RECIPE_TYPE -> HexRecipeStuffRegistry.registerTypes(bind(event, Registries.RECIPE_TYPE))
