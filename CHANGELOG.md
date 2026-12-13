@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - NeoForge 端补上自定义进度触发器的注册（`hexcasting:overcast`、`hexcasting:spend_media`、`hexcasting:fail_to_cast_great_spell`）。26.1 的进度触发器是普通注册表条目，未注册时引用这些触发器的进度文件会在数据包加载阶段解析失败并被丢弃，表现为吃过媒质立方、本应全部解锁时指南书仍有条目处于锁定状态。Fabric 端一直有注册，此次对齐。
+- 删除探知透镜组（`lens_assembly`）与缓释锯（`slow_release_saw`）残留的生成资源：`assets/hexcasting/items` 下的物品定义、`data/hexcasting/recipe` 下的配方、配方进度与两张纹理。这两个物品拆分后已改用 `hexspoon:` 命名空间注册，残留文件引用不存在的 `hexcasting:` 物品，导致数据包加载报两条 `Couldn't parse data file` 错误（KubeJS 随之各报一行配方解析失败），并产生模型缺失警告。
 
 ## `0.11.4-build_41` - 2026-12-13
 
