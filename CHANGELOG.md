@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## `0.11.4-build_41` - 2026-12-13
+
+### Fixed
+
+- 修复 `per_world_pattern`、`requires_enlightenment`、`can_start_enlighten` 三个法术标签整体加载失败的问题。标签生成器仍在给 `three_suns_adrift`、`infinite_void`、`life/idle_transfiguration` 打 `hexcasting:` 命名空间标签，但这三个图案在拆分时已迁到 HexSpoon（`hexspoon:`）。由于标签条目引用了不存在的注册项，整个标签会被丢弃，表现为卓越法术重新出现在右键图案搜索列表、不再随世界打乱图案、且未启蒙也能施放。迁走图案的标签现由 HexSpoon 提供。
+
 ## `0.11.4-build_40` - 2026-12-12
 
 ### Fixed
