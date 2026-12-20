@@ -1,3 +1,57 @@
+# Hex Casting 26.1.2 (Fabric) — fork with fixes
+
+This is a fork of [tongspoon512/HexCasting-26.1.2-Fabric](https://github.com/tongspoon512/HexCasting-26.1.2-Fabric), an unofficial port of Hex Casting 0.11.4 to Minecraft 26.1.2. It is not affiliated with or endorsed by the port's author. All credit for the port goes to tongspoon512 and for the original mod to its authors; this fork only adds the fixes listed below.
+
+The `fixes-26.1.2` branch is the default branch. It is rebased on the port's version `0.11.4-122013`. The `main` branch is an unmodified copy of tongspoon512's repository and may lag behind it.
+
+## What is fixed
+
+| Fix | Where to install |
+|---|---|
+| Dedicated server crash (`NoClassDefFoundError: net/minecraft/client/gui/GlyphSource`) when a player draws an invalid pattern. Reported as issue #1 in tongspoon512's repository. | Server and client |
+| Hex Book is empty on a dedicated server (`Unknown entity id` in `greatwork/directrix`). **Partial fix**, see below. Reported as issue #2 in tongspoon512's repository. | Client required, server optional |
+| Wall scroll cannot be placed on a wall (the hitbox was too deep and `survives()` rejected it). | Server and client |
+| Dull conjure particles (pigment spray): additive blending, no depth writes and linear atlas filtering restored, as in the original 1.20 mod. | Client only |
+
+### Details and limits
+
+- **Hex Book on a dedicated server.** `PatchouliUtils.getRecipe` reads recipes from the singleplayer server, which does not exist on a dedicated server. The fix makes the brainsweep page fall back to a villager so that the book compiles and its categories return. I did not verify how the brainsweep pages look, nor pages with ordinary crafting recipes, on a dedicated server. Sending recipes to the client over the network would be the full solution and is not done here.
+- **Particles.** The pipeline is copied from the vanilla `TRANSLUCENT_PARTICLE` one with additive blending and no depth writes. A small client mixin on `QuadParticleRenderState.render` swaps in a linear sampler for these particles only. I checked the result in the game; I did not compare it side by side with the original mod. Colours are unchanged; the Soulglimmer pigment still derives its colours from the player's UUID.
+
+## Requirements
+
+Minimum versions are listed in the port's README below (Fabric section). I tested with Fabric Loader 0.20.1, Fabric API 0.155.5+26.1.2, Fabric Language Kotlin 1.14.2, Cloth Config API 26.1.154, Cardinal Components API 8.0.1 and Patchouli 26.1-94 (required: the mod does not load without it). The port author's addon mod [HexSpoon](https://github.com/tongspoon512/hexspoon) was installed in my setup; without it the world failed to create with `Can't find attribute hexcasting:feeble_mind` and I did not investigate why.
+
+Do not put two Hex Casting jars into `mods` at the same time.
+
+## Tested
+
+Fabric loader 0.20.1, Minecraft 26.1.2, Java 25, singleplayer and a dedicated Fabric server with about 50 other mods. NeoForge was not tested; no NeoForge changes were made.
+
+## Building
+
+Fabric Loom requires Java 25:
+
+```powershell
+$env:JAVA_HOME = "path\to\jdk-25"
+$env:Path = "$env:JAVA_HOME\bin;$env:Path"
+.\gradlew.bat :Fabric:jar
+```
+
+The jar appears in `Fabric/build/libs/` (use the one without `sources` or `dev` in its name).
+
+## Credits and licence
+
+- Original mod: [FallingColors/HexMod](https://github.com/FallingColors/HexMod) by petrak@ (gamma-delta).
+- Port: [tongspoon512](https://github.com/tongspoon512).
+- Licence: MIT, copyright 2021 gamma-delta, see [LICENSE.txt](./LICENSE.txt) (kept unchanged).
+
+Some of the changes in this fork were written with the help of an AI assistant (Claude). I reviewed them and tested them in the game.
+
+---
+
+_The rest of this file is the original README of the port._
+
 # Hex Casting — Minecraft 26.1.2 / Fabric & NeoForge
 
 **简体中文** | [English](./README.en.md)
