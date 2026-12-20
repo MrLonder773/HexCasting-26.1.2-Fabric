@@ -1,8 +1,17 @@
 package at.petrak.hexcasting.client.particles;
 
+import at.petrak.hexcasting.api.HexAPI;
 import at.petrak.hexcasting.common.particles.ConjureParticleOptions;
+import com.mojang.blaze3d.pipeline.BlendFunction;
+import com.mojang.blaze3d.pipeline.ColorTargetState;
+import com.mojang.blaze3d.pipeline.DepthStencilState;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.blaze3d.platform.DestFactor;
+import com.mojang.blaze3d.platform.SourceFactor;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.RandomSource;
 import org.jetbrains.annotations.NotNull;
@@ -47,7 +56,7 @@ public class ConjureParticle extends SingleQuadParticle {
 
     @Override
     protected SingleQuadParticle.Layer getLayer() {
-        return SingleQuadParticle.Layer.bySprite(this.sprite);
+        return CONJURE_LAYER;
     }
 
     @Override
@@ -85,6 +94,57 @@ public class ConjureParticle extends SingleQuadParticle {
             return new ConjureParticle(level, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed, this.sprite, type.color());
         }
     }
+
+    // Public: MixinQuadParticleRenderState compares against it to swap in a linear sampler.
+    public static final RenderPipeline CONJURE_PIPELINE = createPipeline();
+
+    private static RenderPipeline createPipeline() {
+        RenderPipeline base = RenderPipelines.TRANSLUCENT_PARTICLE;
+        var builder = RenderPipeline.builder()
+            .withLocation(HexAPI.modLoc("pipeline/conjure_particle"))
+            .withVertexShader(base.getVertexShader())
+            .withFragmentShader(base.getFragmentShader())
+            .withVertexFormat(base.getVertexFormat(), base.getVertexFormatMode())
+            .withPolygonMode(base.getPolygonMode())
+            .withCull(base.isCull())
+            // как в оригинале: аддитивное смешивание SRC_ALPHA + ONE
+            .withColorTargetState(new ColorTargetState(
+                new BlendFunction(SourceFactor.SRC_ALPHA, DestFactor.ONE)));
+
+        for (String sampler : base.getSamplers()) {
+            builder.withSampler(sampler);
+        }
+        for (var uniform : base.getUniforms()) {
+            if (uniform.textureFormat() != null) {
+                builder.withUniform(uniform.name(), uniform.type(), uniform.textureFormat());
+            } else {
+                builder.withUniform(uniform.name(), uniform.type());
+            }
+        }
+        for (var define : base.getShaderDefines().values().entrySet()) {
+            String value = define.getValue();
+            try {
+                builder.withShaderDefine(define.getKey(), Integer.parseInt(value));
+            } catch (NumberFormatException e) {
+                builder.withShaderDefine(define.getKey(), Float.parseFloat(value));
+            }
+        }
+        for (String flag : base.getShaderDefines().flags()) {
+            builder.withShaderDefine(flag);
+        }
+
+        // как в оригинале: depthMask(false), частицы не пишут в буфер глубины
+        var baseDepth = base.getDepthStencilState();
+        if (baseDepth != null) {
+            builder.withDepthStencilState(new DepthStencilState(
+                baseDepth.depthTest(), false,
+                baseDepth.depthBiasScaleFactor(), baseDepth.depthBiasConstant()));
+        }
+        return builder.build();
+    }
+
+    private static final SingleQuadParticle.Layer CONJURE_LAYER =
+        new SingleQuadParticle.Layer(true, TextureAtlas.LOCATION_PARTICLES, CONJURE_PIPELINE);
 
     public static final ParticleRenderType CONJURE_RENDER_TYPE =
         new ParticleRenderType("hexcasting:conjure");

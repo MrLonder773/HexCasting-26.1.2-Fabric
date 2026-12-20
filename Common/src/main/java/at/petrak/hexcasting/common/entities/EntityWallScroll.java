@@ -91,7 +91,7 @@ public class EntityWallScroll extends HangingEntity {
     protected AABB calculateBoundingBox(BlockPos pos, Direction dir) {
         Vec3 center = Vec3.atCenterOf(pos).relative(dir, -0.46875);
         double half = this.blockSize * 0.5;
-        double depth = 0.0625;
+        double depth = 0.03125;
         return switch (dir.getAxis()) {
             case X -> new AABB(center.x - depth, center.y - half, center.z - half,
                 center.x + depth, center.y + half, center.z + half);

@@ -3,7 +3,6 @@ package at.petrak.hexcasting.interop.inline;
 import at.petrak.hexcasting.api.HexAPI;
 import at.petrak.hexcasting.api.casting.math.HexDir;
 import at.petrak.hexcasting.api.casting.math.HexPattern;
-import net.minecraft.client.gui.GlyphSource;
 import net.minecraft.network.chat.FontDescription;
 import net.minecraft.resources.Identifier;
 
@@ -11,8 +10,6 @@ import javax.annotation.Nullable;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ConcurrentMap;
 
 /**
  * Carries {@link HexPattern}s inside a vanilla {@link FontDescription}.
@@ -29,7 +26,6 @@ public final class InlinePatternFont {
     private static final String PREFIX = "inline_pattern/";
 
     private static final Map<String, HexDir> DIRS_BY_NAME = new HashMap<>();
-    private static final ConcurrentMap<Identifier, GlyphSource> SOURCES = new ConcurrentHashMap<>();
 
     static {
         for (HexDir dir : HexDir.values()) {
@@ -78,15 +74,5 @@ public final class InlinePatternFont {
         } catch (Exception e) {
             return null;
         }
-    }
-
-    /** Returns the glyph source for one of our font descriptions, or {@code null} for anything else. */
-    @Nullable
-    public static GlyphSource sourceFor(Identifier id) {
-        HexPattern pattern = patternFor(id);
-        if (pattern == null) {
-            return null;
-        }
-        return SOURCES.computeIfAbsent(id, key -> new InlinePatternGlyphSource(pattern));
     }
 }

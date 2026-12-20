@@ -29,6 +29,7 @@
     "client.MixinAvatarRenderState",
     "client.MixinClientLevel",
     "client.MixinFontInline",
-    "client.MixinGuiTextRenderStateInline"
+    "client.MixinGuiTextRenderStateInline",
+    "client.MixinQuadParticleRenderState"
   ]
 }

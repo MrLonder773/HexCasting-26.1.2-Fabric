@@ -1,6 +1,6 @@
 package at.petrak.hexcasting.mixin.client;
 
-import at.petrak.hexcasting.interop.inline.InlinePatternFont;
+import at.petrak.hexcasting.interop.inline.InlinePatternGlyphSources;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GlyphSource;
 import net.minecraft.network.chat.FontDescription;
@@ -21,7 +21,7 @@ public abstract class MixinFontInline {
     @Inject(method = "getGlyphSource", at = @At("HEAD"), cancellable = true)
     private void hex$inlinePatternGlyphs(FontDescription description, CallbackInfoReturnable<GlyphSource> cir) {
         if (description instanceof FontDescription.Resource resource) {
-            GlyphSource source = InlinePatternFont.sourceFor(resource.id());
+            GlyphSource source = InlinePatternGlyphSources.sourceFor(resource.id());
             if (source != null) {
                 cir.setReturnValue(source);
             }

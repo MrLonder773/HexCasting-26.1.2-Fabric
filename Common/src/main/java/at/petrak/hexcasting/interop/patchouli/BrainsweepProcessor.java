@@ -47,12 +47,17 @@ public class BrainsweepProcessor implements IComponentProcessor {
 
 	@Override
 	public IVariable process(Level level, String key) {
-		if (this.recipe == null) {
-			return null;
-		}
+    var registries = level.registryAccess();
+    if (this.recipe == null) {
+        // На выделенном сервере рецепт клиенту недоступен. Для "entity" отдаём запасное
+        // существо, иначе Patchouli падает на пустом id и отбрасывает всю книгу.
+        if (key.equals("entity")) {
+            return IVariable.wrap("minecraft:villager", registries);
+        }
+        return null;
+    }
 
-		var registries = level.registryAccess();
-		switch (key) {
+    switch (key) {
 			case "header" -> {
 				return IVariable.from(this.recipe.result().getBlock().getName(), registries);
 			}
