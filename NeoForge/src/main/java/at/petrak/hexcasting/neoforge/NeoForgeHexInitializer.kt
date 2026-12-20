@@ -227,6 +227,10 @@ class NeoForgeHexInitializer(modBus: IEventBus, modContainer: ModContainer) {
                 event.isCanceled = true
             }
         }
+
+        bus.addListener(net.neoforged.neoforge.event.LootTableLoadEvent::class.java) { event ->
+            at.petrak.hexcasting.neoforge.loot.NeoForgeHexLoot.onLootTableLoad(event)
+        }
     }
 
     private fun <T : Any> bind(event: RegisterEvent, key: ResourceKey<out Registry<T>>): BiConsumer<T, Identifier> =

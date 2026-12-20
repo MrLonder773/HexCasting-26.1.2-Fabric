@@ -2,6 +2,7 @@ package at.petrak.hexcasting.mixin.accessor;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import org.spongepowered.asm.mixin.Mixin;
@@ -13,6 +14,13 @@ import java.util.function.BiFunction;
 
 @Mixin(LootTable.class)
 public interface AccessorLootTable {
+    @Accessor("pools")
+    List<LootPool> hex$getPools();
+
+    @Accessor("pools")
+    @Mutable
+    void hex$setPools(List<LootPool> pools);
+
     @Accessor("functions")
     List<LootItemFunction> hex$getFunctions();
 

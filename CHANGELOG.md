@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## `0.11.4-122013` - 2026-12-20
+
+### Fixed
+
+- NeoForge 端补齐战利品表注入，修复挖掘紫水晶簇只掉落紫水晶碎片、不掉落紫水晶粉与充能紫水晶的问题：监听 `LootTableLoadEvent`，为紫水晶簇表追加 `hexcasting:inject/amethyst_cluster` 池并挂载 `hexcasting:amethyst_shard_reducer`；同时接入 `random_scroll` / `random_cypher` 表及配置驱动的卷轴、传说碎片、古卷轴注入（对应 Fabric 侧的 `FabricHexLootModJankery` 与 `FabricMixinReloadableServerResources`）。
+- 将 `data/hexcasting/item_modifiers/amethyst_shard_reducer.json` 迁移到 26.1 使用的单数目录 `data/hexcasting/item_modifier/`，修复双端数据包加载时找不到 `hexcasting:amethyst_shard_reducer` 的问题，使紫水晶碎片数量缩减函数重新生效。
+
 ## `0.11.4-build_42` - 2026-12-13
 
 ### Fixed
